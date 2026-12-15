@@ -67,7 +67,7 @@ body{overflow-x:hidden}main:not(.hero)~.hem{display:none}main:not(.hero)~footer{
 input::placeholder,textarea::placeholder{color:#867f75}
 .link{min-height:44px}.actions{gap:1rem;margin-top:1.4rem}.qwrap .actions{position:sticky;bottom:0;background:var(--ivory);box-shadow:0 -12px 12px var(--ivory);padding:.85rem 0 calc(.85rem + env(safe-area-inset-bottom));z-index:1}
 #total{color:var(--muted);font-size:.9rem;margin-right:auto}
-#art{mix-blend-mode:multiply}#art img{display:block}
+#art img{display:block}
 .lead{display:flex;justify-content:space-between;align-items:center;gap:.7rem}.lead h1{font-size:clamp(2rem,4vw,3rem);margin:.22em 0}
 .lead #art{width:145px;aspect-ratio:.84;overflow:hidden;flex:none;display:grid;place-items:center}
 .lead #art img{width:100%;transform:scale(1.47) translateX(-2%)}
@@ -588,10 +588,62 @@ function note(d){
 const $=id=>document.getElementById(id),main=$('main');
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const pad=n=>('0'+n).slice(-2);
+const hostSide=2048;
+const hostOutline=[
+ [1052,334],[1084,333],[1111,336],[1137,341],[1180,354],[1217,371],[1245,389],[1278,420],[1282,427],[1286,427],
+ [1290,420],[1309,404],[1329,396],[1345,394],[1357,395],[1386,406],[1399,418],[1410,435],[1416,451],[1419,479],
+ [1416,498],[1406,521],[1389,539],[1372,547],[1372,550],[1392,551],[1405,548],[1414,543],[1417,544],[1410,558],
+ [1400,569],[1388,576],[1370,579],[1368,581],[1370,587],[1377,594],[1380,603],[1380,612],[1377,620],[1374,620],
+ [1369,611],[1362,606],[1339,600],[1326,589],[1322,589],[1314,615],[1315,622],[1326,627],[1341,641],[1349,653],
+ [1355,669],[1385,671],[1420,678],[1450,689],[1468,698],[1482,708],[1487,707],[1495,699],[1506,693],[1525,687],
+ [1546,684],[1574,685],[1597,690],[1617,698],[1620,705],[1618,708],[1592,722],[1582,733],[1562,763],[1539,785],
+ [1545,824],[1545,863],[1541,888],[1533,914],[1524,933],[1512,951],[1498,965],[1499,970],[1515,976],[1530,990],
+ [1537,1012],[1534,1031],[1523,1052],[1503,1072],[1486,1084],[1451,1100],[1464,1135],[1472,1171],[1484,1196],[1496,1231],
+ [1506,1272],[1510,1296],[1511,1327],[1503,1358],[1493,1370],[1486,1374],[1479,1376],[1459,1374],[1457,1376],[1453,1404],
+ [1445,1418],[1433,1428],[1418,1433],[1406,1432],[1390,1425],[1383,1416],[1378,1413],[1364,1429],[1347,1436],[1333,1435],
+ [1319,1429],[1308,1419],[1299,1403],[1294,1403],[1287,1410],[1276,1414],[1265,1414],[1248,1408],[1232,1393],[1217,1364],
+ [1214,1363],[1204,1429],[1174,1455],[1161,1463],[1151,1463],[1149,1467],[1149,1473],[1154,1479],[1157,1494],[1156,1505],
+ [1159,1516],[1158,1546],[1142,1603],[1118,1657],[1100,1682],[1077,1700],[1062,1707],[1044,1712],[1020,1713],[994,1706],
+ [976,1695],[963,1680],[955,1655],[956,1634],[964,1606],[981,1563],[1004,1513],[1013,1481],[1020,1473],[1018,1464],
+ [1020,1456],[1019,1451],[1003,1443],[973,1421],[960,1364],[957,1364],[955,1369],[946,1378],[942,1387],[925,1391],
+ [922,1394],[924,1403],[923,1434],[921,1447],[913,1465],[894,1481],[852,1505],[831,1524],[814,1534],[808,1540],
+ [785,1551],[765,1557],[732,1558],[713,1553],[703,1548],[697,1544],[685,1530],[679,1513],[679,1500],[683,1485],
+ [696,1463],[719,1440],[773,1402],[788,1387],[802,1379],[802,1366],[806,1356],[791,1340],[784,1326],[788,1261],
+ [780,1253],[775,1238],[783,1171],[779,1169],[754,1178],[733,1182],[710,1182],[686,1175],[671,1168],[666,1163],
+ [646,1131],[643,1130],[631,1135],[616,1135],[608,1132],[597,1121],[592,1105],[579,1103],[566,1093],[561,1081],
+ [563,1065],[561,1062],[550,1059],[540,1050],[534,1033],[538,1012],[524,1002],[518,986],[519,972],[525,959],
+ [541,946],[541,942],[520,893],[511,880],[512,865],[517,856],[511,834],[511,814],[516,795],[522,782],
+ [532,768],[541,760],[541,755],[523,705],[528,690],[541,676],[561,663],[589,652],[618,646],[634,646],
+ [643,649],[649,654],[672,706],[697,708],[718,716],[731,724],[744,737],[751,747],[758,764],[771,769],
+ [781,778],[784,788],[784,797],[794,825],[798,825],[809,818],[812,812],[837,787],[860,774],[860,770],
+ [849,752],[839,725],[833,699],[831,676],[833,619],[839,591],[833,559],[833,525],[841,485],[835,478],
+ [831,468],[831,455],[837,438],[848,420],[865,402],[880,390],[913,370],[951,354],[977,346],[1025,336]
+];
+function mountHost(container){
+ const fragment=$('host').content.cloneNode(true);
+ const silhouette='polygon('+hostOutline.map(([x,y])=>x*100/hostSide+'% '+y*100/hostSide+'%').join(',')+')';
+ const image=fragment.querySelector('img');
+ image.style.webkitClipPath=silhouette;
+ image.style.clipPath=silhouette;
+ container.append(fragment);
+}
+function drawHost(g,image,x,y,size){
+ if(!image.naturalWidth)return;
+ g.save();
+ g.translate(x,y);
+ g.scale(size/hostSide,size/hostSide);
+ g.beginPath();
+ g.moveTo(...hostOutline[0]);
+ for(const [px,py] of hostOutline.slice(1))g.lineTo(px,py);
+ g.closePath();
+ g.clip();
+ g.drawImage(image,0,0,hostSide,hostSide);
+ g.restore();
+}
 let answers,choices,tab=0,size,setList,skipped,editing,requestText,avoidText,progress;
 function page(content,cls){
  main.className=cls;main.innerHTML=content;
- if($('art'))$('art').append($('host').content.cloneNode(true));
+ if($('art'))mountHost($('art'));
  window.scrollTo(0,0);
  const head=main.querySelector('h1');head.tabIndex=-1;head.focus({preventScroll:true});
 }
@@ -754,7 +806,7 @@ async function card(){
  write('Born’s Home Lab',80,101,53,ink,serif,'bold');
  write(ds.length?'Your Cocktail Set':'A Note for Born',80,170,37,accent,serif,'italic');
  write(ds.length?'今晚，为你准备':'给调酒师的留言',78,265,64,ink,serif,'bold');
- if(im.naturalWidth){g.globalCompositeOperation='multiply';g.drawImage(im,760,-10,385,385);g.globalCompositeOperation='source-over'}
+ drawHost(g,im,760,-10,385);
  write('口 味 画 像',80,342,28,accent);
  intro.forEach((t,i)=>write(t,80,402+i*57,36));
  ds.forEach((d,i)=>{
