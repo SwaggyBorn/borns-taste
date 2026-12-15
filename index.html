@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>今晚，想喝点什么？ · Born’s Home Lab</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fffdf5"><link rel="icon" href="data:,">
+<title>想喝点什么？ · Born’s Home Lab</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fffdf5"><link rel="icon" href="data:,">
 <style>:root{--ink:#22201d;--muted:#68635c;--ivory:#fffdf5;--rust:#ac4417;--accent:#e97734;--rule:#ddd7c9;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,serif}
 *{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:1rem/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
 button,summary,input,textarea{font:inherit;color:inherit;touch-action:manipulation}
@@ -14,7 +14,7 @@ header,footer,.row,summary,.meta{display:flex;align-items:center;justify-content
 header{padding:1.6rem 0 1.2rem;border-bottom:1px solid var(--rule)}
 #brand{font:bold 1.68rem var(--serif);letter-spacing:-.055em;gap:.23em}
 #brand i{font-weight:400}
-.tile,.hem{background:conic-gradient(var(--ink) 25%,var(--accent) 0 50%,var(--ink) 0 75%,var(--accent) 0) 0 0/var(--side) var(--side)}
+.tile,.hem,.unfold{background:conic-gradient(var(--ink) 25%,var(--accent) 0 50%,var(--ink) 0 75%,var(--accent) 0) 0 0/var(--side) var(--side)}
 .tile{width:.94em;height:.94em;--side:66.6667%;transform:rotate(45deg);margin:0 .41em 0 .2em}
 .book{font-size:.94rem;letter-spacing:.04em;min-height:44px}
 main{flex:1;display:flex;justify-content:center;align-items:center;min-width:0}
@@ -24,14 +24,16 @@ footer span{font:italic 1rem var(--serif)}
 body{overflow-x:hidden}main:not(.hero)~.hem{display:none}main:not(.hero)~footer{border-top:1px solid var(--rule)}
 .intro{text-align:center;padding:3rem 0 4rem}
 .eyebrow{color:var(--rust);font:italic 1.35rem/1.2 var(--serif);letter-spacing:.015em}
-.intro .eyebrow{font-size:clamp(1.5rem,2.2vw,2.1rem);display:flex;align-items:center;justify-content:center;gap:.8em}
-.intro .eyebrow:before,.intro .eyebrow:after{content:"";width:1.9em;height:1px;background:currentColor;opacity:.6}
-.intro h1{font-size:clamp(3rem,6.25vw,5.9rem);font-weight:600;letter-spacing:.025em;margin:.28em 0 .29em;padding-left:.3em;line-height:1.32}
-.intro h1 span{color:var(--accent);margin-left:-.06em}
-.intro br{display:none}.intro p{font-size:clamp(1rem,1.32vw,1.15rem);letter-spacing:.055em;color:var(--muted)}
+.intro .eyebrow{font-size:clamp(1.3rem,1.9vw,1.8rem);letter-spacing:.025em}
+.intro h1{font-size:clamp(3rem,5.4vw,4.9rem);font-weight:500;letter-spacing:.055em;margin:.33em 0 0;padding-left:.42em;line-height:1.36}
+.intro h1 span{color:var(--accent);margin-left:-.045em}
+.hero~footer{justify-content:center}
+.hero~footer span{display:none}
+.hero~.hem{--side:20px;height:10px}
 .primary{border-radius:5rem;background:var(--ink);color:var(--ivory);padding:.78rem 2rem;min-height:50px;letter-spacing:.055em;font-weight:500}
-#go{margin:2.85rem 0 1rem;padding:1rem 3.7rem;font-size:1.12rem;letter-spacing:.15em;text-indent:.15em}
-.intro small{display:block;letter-spacing:.06em}
+#go{margin-top:3.2rem;padding:.9rem 2.1rem;font-size:1.04rem;letter-spacing:.1em;gap:1.15rem}
+#go svg{width:1.55rem;stroke-width:1.35;transition:transform .2s ease}
+@media(hover:hover){#go:hover svg{transform:translateX(3px)}}
 .qwrap,.recommend{width:min(100%,740px);min-width:0;padding:2.2rem 0 1.4rem}
 .count{font:1rem var(--serif);letter-spacing:.14em}
 .track{background:#eae5d9;margin:.8rem 0 1.6rem;height:3px;overflow:hidden}
@@ -48,7 +50,7 @@ body{overflow-x:hidden}main:not(.hero)~.hem{display:none}main:not(.hero)~footer{
 .opt[aria-pressed=true] i:before{content:'';width:4px;height:8px;transform:translateY(-1px) rotate(45deg);border:solid white;border-width:0 1.7px 1.7px 0;animation:tick .19s ease}
 .chips{display:flex;gap:.56rem;flex-wrap:wrap}
 .chip{padding:.5rem 1rem;border-radius:3rem;gap:.45rem;font-size:.965rem;min-height:44px}
-.chip i{display:none}.chip[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink);animation:tap .23s ease}
+.chip i{display:none}.chip[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink);}
 .chip[aria-pressed=true] i{display:grid;background:none;width:10px;height:16px}
 .chip[aria-pressed=true] i:before{border-color:#f99656}
 .quick{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}.group{border-top:1px solid var(--rule)}.group:last-child{border-bottom:1px solid var(--rule)}
@@ -90,13 +92,13 @@ nav{display:flex;align-items:center;border-bottom:1px solid var(--rule);gap:1.2r
 @keyframes in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 @keyframes drawer{from{transform:translateX(35px);opacity:.5}}
 @keyframes progress{from{transform:scaleX(var(--start))}}
-@keyframes tap{50%{transform:scale(.96)}}
+
 @keyframes tick{from{opacity:0;transform:rotate(45deg) scale(.35)}}
 @keyframes fresh{from{background:#ffe2bc}to{background:transparent}}
 @keyframes cloth{from{background-position-x:-48px;opacity:0}}
-.intro>*,.qwrap h1,.options,.lead,.guest,#saved img{animation:in .32s ease-out backwards}
-.intro>*{animation-duration:.55s}.intro h1{animation-delay:.07s}.intro p,.options{animation-delay:.1s}
-.intro .primary,.intro small{animation-delay:.18s}.hem{animation:cloth .7s ease-out}
+.intro>*,.lead,.guest,#saved img{animation:in .32s ease-out backwards}
+.intro>*{animation-duration:.55s}.intro h1{animation-delay:.07s}
+.intro .primary{animation-delay:.18s}.hem{animation:cloth .7s ease-out}
 @media(hover:hover){.primary:not(:disabled):hover{background:#a44012}.opt[aria-pressed=false]:hover{background:#f8f1e4;border-color:#ae916e}.link:hover,.book:hover,summary:hover,.toggle:hover,.swap:hover{color:var(--rust)}}
 @media(max-width:840px){#app{width:90%}}
 @media(max-width:700px){
@@ -110,18 +112,16 @@ nav{display:flex;align-items:center;border-bottom:1px solid var(--rule);gap:1.2r
  .book svg{width:1.1rem;height:1.1rem;stroke-width:1.65}
  h1,h2,h3,.sheetTop h2,.count,.eyebrow,.stage i,h3 em{font-family:var(--ui);font-style:normal;font-weight:500;letter-spacing:0}
  main{align-items:flex-start;justify-content:flex-start}
- main.hero{align-items:center}
- .intro{padding:2.5rem 0 5rem;text-align:left;max-width:100%;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center}
- .intro .eyebrow,.qwrap .eyebrow,.lead .eyebrow,footer span{display:none}
- .intro br{display:block}
- .intro h1{font-size:clamp(2.22rem,10.3vw,3.25rem);font-weight:500;line-height:1.36;letter-spacing:.015em;margin:0 0 .95rem;padding:0}
- .intro p{font-size:1rem;line-height:1.7;letter-spacing:0;text-wrap:pretty}
- #go{font-size:1rem;margin:2.4rem 1rem 0 0;padding:.8rem 1.95rem;letter-spacing:.045em;min-height:48px}
- .intro h1,.intro p{grid-column:1/-1}
- .intro small{margin-top:2.4rem;white-space:nowrap;font-size:.875rem;letter-spacing:0}
+ main.hero{align-items:center;justify-content:center}
+ .intro{max-width:100%;padding:2rem 0 4.8rem}
+ .intro .eyebrow{font:italic 1.2rem/1.4 var(--serif);letter-spacing:.035em}
+ .qwrap .eyebrow,.lead .eyebrow,footer span{display:none}
+ .intro h1{font-size:clamp(1.95rem,9.6vw,2.8rem);font-weight:400;letter-spacing:.06em;margin:.28em 0 0}
+ #go{font-size:1rem;margin:2.6rem 0 0;padding:.76rem 1.8rem;min-height:48px;gap:.9rem}
+ #go svg{width:1.35rem}
  footer{justify-content:center;font-size:.8125rem;letter-spacing:.015em;padding:1.1rem 0}
  main:not(.hero)~footer{border:0;padding:.2rem 0 calc(1rem + env(safe-area-inset-bottom))}
- .hem{--side:16px;height:8px;width:100vw;margin-inline:calc((100% - 100vw) / 2);flex-shrink:0}
+ .hero~.hem{--side:16px;height:8px;width:100vw;margin-inline:calc((100% - 100vw) / 2);flex-shrink:0}
  .qwrap,.recommend{padding:1.1rem 0 .45rem}
  .progress{display:flex;align-items:center;gap:.9rem;margin-bottom:1.65rem}
  .progress .track{order:-1;flex:1;height:2px;margin:0}
@@ -159,7 +159,6 @@ nav{display:flex;align-items:center;border-bottom:1px solid var(--rule);gap:1.2r
  .actions button{white-space:nowrap}
  .actions .primary{padding:.7rem 1.35rem;min-height:46px;letter-spacing:.015em}
  #total{font-size:.8125rem}
- .lead #art{width:26%;max-width:110px}
  .guest{font-size:.94rem;line-height:1.68;border-left-width:2px;padding-left:.8rem}
  .bar{font-size:.89rem}
  #sizes button{min-width:3.6rem;padding:.35rem .58rem;min-height:40px}
@@ -204,8 +203,59 @@ nav{display:flex;align-items:center;border-bottom:1px solid var(--rule);gap:1.2r
  .tiles .opt span{gap:.55rem}
  .quick .chip{padding-inline:.7rem}
  .actions,.qwrap .actions{gap:.52rem}
- #go{padding-inline:1.5rem;margin-right:.8rem}
  nav{gap:.68rem}
+}
+body{isolation:isolate}
+.qwrap{--turn:1;transform-origin:left center;animation:page-turn .36s cubic-bezier(.23,.8,.24,1) backwards}
+.qwrap.returning{--turn:-1;transform-origin:right center}
+@keyframes page-turn{
+ from{opacity:0;transform:perspective(1200px) translateX(calc(14px * var(--turn))) rotateY(calc(-11deg * var(--turn)))}
+ to{opacity:1;transform:perspective(1200px) translateX(0) rotateY(0)}
+}
+.qwrap .opt[aria-pressed=true]{animation:press-in .25s ease-out}
+@keyframes press-in{0%{transform:scale(.974)}52%{transform:scale(1.012)}100%{transform:none}}
+.qwrap[data-part=Adventure] .tiles .opt i{border-radius:50%}
+.qwrap[data-part=Adventure] .tiles .opt[aria-pressed=true] i:before{border:0;width:7px;height:7px;border-radius:50%;transform:none;background:var(--ivory)}
+.recommend{position:relative}
+.unfold{width:100%;height:16px;position:absolute;top:0;inset-inline:0;pointer-events:none;opacity:0;--side:16px;animation:unfold .76s cubic-bezier(.23,.78,.25,1) both}
+@keyframes unfold{
+ 0%{opacity:0;clip-path:inset(0 50%)}
+ 12%{opacity:1}
+ 62%{opacity:1;clip-path:inset(0)}
+ 100%{opacity:0;clip-path:inset(50% 0)}
+}
+.portrait{margin:.5rem 0 1rem;padding:1.1rem 0 0;border-top:1px solid var(--rule);animation:in .36s ease-out .16s backwards}
+.portrait h2{color:var(--rust);line-height:1.5;font-family:inherit;font-size:.91rem;font-weight:500;letter-spacing:.085em;margin:0 0 .44rem;display:flex;align-items:center;gap:.6rem}
+.portrait h2:before{content:"";width:9px;height:9px;background:var(--accent);transform:rotate(45deg);margin-left:2px}
+.portrait p{max-width:35em;text-wrap:pretty;font-size:1.12rem;letter-spacing:.016em;line-height:1.85}
+.opening article{animation-delay:calc(.36s + var(--row) * 75ms)}
+.hostpick{font-size:.875rem;color:var(--rust);padding:0 0 .32rem}
+@media(max-width:700px){
+ .lead{animation:none}
+ .lead>div:first-child{animation:in .32s ease-out backwards}
+ .lead #art{position:fixed;inset:0;z-index:-1;width:auto;aspect-ratio:auto;pointer-events:none;user-select:none;opacity:.08;animation:reveal-art .6s ease-out .12s backwards}
+ .lead #art img{position:absolute;width:min(114vw,72vh);width:min(114vw,72svh);height:auto;transform:translateX(-2%);filter:saturate(.8)}
+ @keyframes reveal-art{from{opacity:0}}
+ .lead h1{font-size:clamp(1.6rem,6.55vw,1.95rem)}
+ .portrait{margin:1.22rem 0 .6rem;padding-top:1.15rem}
+ .portrait h2{font-size:.875rem}
+ .portrait p{font-size:1rem;line-height:1.75}
+ .unfold{height:12px;--side:12px}
+ .write input,.write textarea{background:rgba(255,253,245,.73)}
+ .qwrap .actions{background:rgba(255,253,245,.95);box-shadow:none}
+ .qwrap .write+.actions{background:transparent}
+ .qwrap[data-part=Adventure] .tiles .opt{padding:.74rem .1rem .74rem 0}
+ .qwrap[data-part=Adventure] .tiles .opt span{display:block}
+ .qwrap[data-part=Adventure] .tiles .opt small{margin-top:.16rem}
+ .qwrap[data-part=Adventure] .tiles .opt[aria-pressed=true] small{color:var(--muted)}
+ .tiles .opt i{background:var(--ivory)}
+ .tiles .opt[aria-pressed=true] i{background:#c3531e}
+ .toggle b{color:var(--ink)}
+ .chip{background:rgba(255,253,245,.44);border-color:#d8d0c1}
+}
+@media(max-width:700px) and (max-height:450px){
+ .intro{padding:1rem 0}
+ #go{margin-top:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
@@ -340,7 +390,17 @@ const aromaList={...aromas,...Object.fromEntries(Object.entries(extra).map(([k,v
 const pairs=(data,keys)=>keys.split(' ').map(k=>[k,typeof data[k]==='string'?data[k]:data[k][0]]);
 const A=keys=>pairs(aromaList,keys),B=keys=>pairs(spirits,keys),X=keys=>pairs(avoids,keys);
 const fruits=A('apple pear peach wineberry lychee guava pine melon N cherry B cran black');
+const MOOD=8,ADVENTURE=9,OMIT=10;
 const steps=[
+ ['Tonight','今晚想怎么喝？','凭直觉选，可以多选。',[
+ [MOOD,'',[
+  ['chat','清爽轻松，边喝边聊'],
+  ['tart','想喝点酸甜可口的'],
+  ['spirit','想感受酒本身的风味'],
+  ['discover','想尝尝没喝过的搭配'],
+  ['challenge','想挑战一下自己的味蕾'],
+  ['any','完全交给调酒师']
+ ]]]],
  ['Strength','你喜欢多重的酒感？','可多选，格数越多，酒感越强。',[
  [0,'', [['low','轻一点','0.5 – 2 格'],['mid','适中','2.5 – 3 格'],['high','酒感明显','3.5 – 4 格'],['any','都可以','不限酒感'],['none','今晚不喝酒','只看无酒精']]]]],
  ['Flavour','你喜欢哪些香气？','点开分类，可跨组多选。',[
@@ -365,6 +425,13 @@ const steps=[
  ]],
  ['Texture','喜欢哪种口感？','可以选一种，也可以多选。',[
  [6,'',[[0,'轻盈清透','干净、利落'],[1,'气泡充盈','细密、爽脆'],[2,'绵密柔滑','泡沫或奶感'],[3,'醇厚饱满','浓郁、余味长'],['any','都可以']]]]],
+ ['Adventure','愿意试试新口味吗？','冒险程度只影响风味，选一项就好。',[
+ [ADVENTURE,'',[
+  ['safe','稳妥一点','熟悉、顺口的味道'],
+  ['twist','来点惊喜','在熟悉的风味里加点变化'],
+  ['bold','大胆尝试','试试少见的风味组合'],
+  ['trust','我相信你','留一款给调酒师自由发挥']
+ ]]]],
  ['Ingredients','有什么想避开的？','忌口优先，过敏请向调酒师确认。',[
  [7,'蛋奶、坚果与蜂蜜',X('egg milk nuts honey')],
  [7,'水果与蔬菜',X('citrus grape berry peach lychee apple pear pine guava tomato cucumber coconut')],
@@ -374,6 +441,7 @@ const steps=[
  [7,'葡萄酒与利口酒',X('wine aperitif herb')]
  ],'没有忌口']
 ];
+const strengthStep=steps.findIndex(s=>s[0]==='Strength'),lastStep=steps.length-1;
 const normalize=values=>values.map(v=>v.length?v.slice():['any']);
 const texture=['轻盈清透','气泡充盈','绵密柔滑','醇厚饱满'];
 const byIngredients=(obj,d)=>Object.keys(obj).filter(k=>obj[k][1].test(d[3]));
@@ -390,11 +458,38 @@ function tokens(value){
 function allowed(d,a){
  return !a[0].includes('none')&&(a[0].includes('any')||a[0].includes(strength(d)))&&
  !a[7].some(k=>k!=='any'&&avoids[k][1].test(d[3]))&&
- !(a[8]||[]).some(k=>d.slice(0,4).filter(v=>typeof v==='string').some(v=>v.normalize('NFKC').toLowerCase().includes(k)));
+ !(a[OMIT]||[]).some(k=>d.slice(0,4).filter(v=>typeof v==='string').some(v=>v.normalize('NFKC').toLowerCase().includes(k)));
+}
+const unusual=new Set(['宝宝辅食','番茄树','橄榄油酸','深翠','清香酸樱桃巧克力','飞跃黄河','伪·电气白兰','特立尼达酸','缪斯的植物乐团','人参果酸 3.0','桃与花与烟','血与锈','科布尔山','一脱成名','老广场']);
+function describe(d){
+ const f=features.get(d)[1], [sour,sweet,bitter,body]=[...d[4]].map(Number);
+ const offbeat=unusual.has(d[0])||f.includes('S')||f.includes('tomato')||bitter>=4;
+ const level=offbeat?2:(d[6]||bitter>=3||f.includes('G')||f.includes('L'))?1:0;
+ const scores={
+  chat:(body===1?15:body===0?10:0)+(sweet<=3&&bitter<=2?6:0),
+  tart:(sour>=3&&sweet>=2?18:0)+(bitter<=1?5:0),
+  spirit:(body===3?12:0)+(sour<=2&&sweet<=2?12:0)+(!d[6]?4:0),
+  discover:(d[6]?13:0)+(level>0?8:0),
+  challenge:level*7+(bitter>=3||f.includes('S')||f.includes('G')?9:0)
+ };
+ return {level,scores};
+}
+const character=new Map(menu.map(d=>[d,describe(d)]));
+const adventureBias={safe:[20,0,-30],twist:[2,20,-4],bold:[-6,7,28]};
+function tonightScore(d,a){
+ const {level,scores}=character.get(d);
+ const prefs=(a[MOOD]||[]).filter(k=>Object.prototype.hasOwnProperty.call(scores,k));
+ const mood=prefs.reduce((sum,k)=>sum+scores[k],0)/Math.max(1,prefs.length);
+ return mood+(adventureBias[a[ADVENTURE]?.[0]]?.[level]||0);
+}
+const trustsBorn=a=>a[ADVENTURE]?.includes('trust')===true;
+function forBorn(ds,a){
+ if(!trustsBorn(a)||!ds.length)return null;
+ return ds.reduce((best,d)=>character.get(d).level>character.get(best).level?d:best);
 }
 function rank(d,a){
  const f=features.get(d);
- let score=0;
+ let score=tonightScore(d,a);
  if(!a[1].includes('any')){
  const matches=f[1].filter(k=>a[1].includes(k));
  if(matches.length)score+=(matches.some(k=>k in extra)?35:26)+(matches.includes(d[5][0])?6:0)+Math.min(10,(matches.length-1)*6);
@@ -427,7 +522,8 @@ function adjust(d,a,picks){
 function pick(a,count,picks=[],skip=[]){
  const result=picks.slice(),pool=menu.filter(d=>allowed(d,a)&&!picks.includes(d)&&!skip.includes(d));
  while(result.length<count&&pool.length){
-  const ranked=pool.map(d=>({d,score:adjust(d,a,result)})).sort((x,y)=>y.score-x.score||x.d[2]-y.d[2]);
+  const reserve=trustsBorn(a)&&!result.length;
+  const ranked=pool.map(d=>({d,score:adjust(d,a,result)+(reserve?character.get(d).level*16:0)})).sort((x,y)=>y.score-x.score||x.d[2]-y.d[2]);
   const d=ranked[0].d;
   result.push(d);pool.splice(pool.indexOf(d),1);
  }
@@ -439,6 +535,48 @@ function flavourNames(d,likes=[]){
  const fruit=fruits.map(opt=>opt[0]).filter(k=>k in extra&&features.get(d)[1].includes(k));
  const names=[...matched,...[...d[5]].flatMap(k=>(k==='A'||k==='T')&&fruit.length?fruit:[k])];
  return [...new Set(names.map(k=>aromaList[k]))];
+}
+function portrait(a){
+ const mood=a[MOOD]||[],risk=a[ADVENTURE]?.[0];
+ const single=(i)=>a[i]?.length===1&&a[i][0]!=='any'?a[i][0]:null;
+ if(a[0].includes('none')){
+  if(mood.includes('chat'))return '今晚想轻松聊聊天，来一杯清爽的无酒精饮品。';
+  if(mood.includes('tart'))return '今晚想喝点酸甜可口的无酒精饮品。';
+  return '今晚，想用一杯无酒精饮品慢慢享受相聚的时光。';
+ }
+ const pool=menu.filter(d=>allowed(d,a));
+ const possible=(i,k)=>pool.some(d=>features.get(d)[i].includes(k));
+ const names=a[1].filter(k=>aromaList[k]&&possible(1,k)).slice(0,2).map(k=>aromaList[k]);
+ const spiritKey=a[2].find(k=>spirits[k]&&possible(2,k));
+ const classic=a[2].includes('classic');
+ const parts=[];
+ if(names.length)parts.push('你偏爱'+names.join('和'));
+ else if(spiritKey)parts.push('你想细尝'+spirits[spiritKey][0]+'的风味');
+ else if(classic)parts.push('你喜欢经典鸡尾酒');
+ const acid=single(3),sweet=single(4),bitter=single(5),body=single(6);
+ const mouth=['轻盈清透的口感','细密的气泡','绵密柔滑的口感','醇厚悠长的余味'];
+ const notes=[];
+ if(acid!==null)notes.push(['低酸','一丝微酸','柔和的果酸','适中的酸度','明亮的酸度'][acid]);
+ if(sweet!==null)notes.push(['','偏干的收尾','淡淡的甜味','适中的甜度','饱满的甜味'][sweet]);
+ if(bitter!==null&&bitter>=2)notes.push(['','','一点回苦','明显的回甘','浓郁的苦韵','鲜明的苦味'][bitter]);
+ if(body!==null&&possible(6,body))notes.push(mouth[body]);
+ if(notes.length)parts.push((parts.length?'喜欢':'你喜欢')+(notes.length>1?notes[0]+'和'+notes[notes.length-1]:notes[0]));
+ const wishes={chat:'今晚想边喝边聊',tart:'今晚想喝点酸甜可口的',spirit:'今晚想细品基酒本身的味道',discover:'今晚想尝一款没试过的搭配',challenge:'今晚想试试更有个性的味道'};
+ const chosenMood=mood.find(k=>wishes[k]);
+ if(!parts.length&&mood.includes('chat')&&mood.includes('tart'))parts.push('今晚想边聊边喝，来点轻快的酸甜');
+ else if(!parts.length&&chosenMood)parts.push(wishes[chosenMood]);
+ if(!parts.length&&single(0))parts.push({low:'你喜欢轻一点的酒感',mid:'你偏爱适中的酒感',high:'你喜欢酒感鲜明的酒款'}[single(0)]);
+ if(!parts.length&&bitter!==null&&bitter<2)parts.push('你希望杯里的苦味轻一些');
+ const finish={
+  safe:'想从熟悉的味道喝起',twist:'期待一点意外之喜',
+  bold:'也愿意试试大胆的搭配',trust:'留一款给调酒师自由发挥'
+ };
+ if(finish[risk]){
+  if(!parts.length)return '今晚'+(risk==='bold'?'想试试大胆的搭配':finish[risk])+'。';
+  parts.push(finish[risk]);
+ }else if(parts.length===1&&chosenMood&&!parts[0].startsWith('今晚')&&!(chosenMood==='tart'&&(sweet!==null||acid!==null)))parts.push(wishes[chosenMood]);
+ if(!parts.length)return '今晚没有指定的风味，就把选择留给调酒师。';
+ return parts.join('，')+'。';
 }
 function labels(d,a){
  return [...flavourNames(d,a[1]).slice(0,2),texture[d[4][3]]].join(' · ');
@@ -458,8 +596,8 @@ function page(content,cls){
  const head=main.querySelector('h1');head.tabIndex=-1;head.focus({preventScroll:true});
 }
 function home(){
- choices=Array.from({length:8},()=>[]);answers=[];setList=[];size=5;skipped=[];editing=false;requestText='';avoidText='';progress=0;
- page('<div class="intro"><div class="eyebrow">Find Your Taste</div><h1>今晚，<br>想喝点什么<span>？</span></h1><p>从 79 款鸡尾酒里，搭配你的专属酒单。</p><button class="primary" id="go">开始选酒</button><small>6 步 · 约 2 分钟</small></div>','hero');
+ choices=Array.from({length:OMIT},()=>[]);answers=[];setList=[];size=5;skipped=[];editing=false;requestText='';avoidText='';progress=0;
+ page('<div class="intro"><div class="eyebrow">Find Your Taste</div><h1>想喝点什么<span>？</span></h1><button class="primary" id="go">开始选酒<svg viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8h21m-6-6 6 6-6 6"/></svg></button></div>','hero');
  $('go').onclick=()=>quiz(0)
 }
 function isZero(){return choices[0].includes('none')}
@@ -475,6 +613,7 @@ function bindNotes(sync){
 function quiz(i){
  if(i<0)return home();
  const [part,heading,hint,sections,neutral]=steps[i],last=i===steps.length-1,zero=isZero()&&last;
+ const isStrength=i===strengthStep,isAdventure=part==='Adventure';
  const groups=zero?sections.slice(0,4):sections,types=[...new Set(groups.map(s=>s[0]))];
  const all=[];
  function option(idx,[v,name,caption],chip=false){
@@ -486,11 +625,11 @@ function quiz(i){
   if(!name)return '<div class="tiles">'+content+'</div>';
   return '<section class="group"><button class="toggle" aria-expanded="false" aria-controls="panel'+j+'"><span>'+name+'</span><small></small><b></b></button><div class="panel" id="panel'+j+'" inert><div><div class="chips">'+content+'</div></div></div></section>'
  }).join('');
- const quick=neutral?'<div class="quick">'+(i===2?option(2,['classic','我喜欢喝经典酒'],true):'')+option(types[0],['any',neutral],true)+'</div>':'';
- const prev=progress;progress=zero?6:i+1;
- page('<div class="qwrap"><div class="progress"><div class="row"><span class="eyebrow">'+part+'</span><span class="count">'+(zero?'无酒精':pad(i+1)+' / 06')+'</span></div><div class="track"><div style="--start:'+prev/6+';--end:'+progress/6+'"></div></div></div><h1>'+heading+'</h1><p>'+hint+'</p>'+
+ const quick=neutral?'<div class="quick">'+(part==='Spirits'?option(2,['classic','我喜欢喝经典酒'],true):'')+option(types[0],['any',neutral],true)+'</div>':'';
+ const prev=progress;progress=i+1;
+ page('<div class="qwrap '+(prev>progress?'returning':'forward')+'" data-part="'+part+'"><div class="progress"><div class="row"><span class="eyebrow">'+part+'</span><span class="count">'+(zero?'无酒精':pad(i+1)+' / '+pad(steps.length))+'</span></div><div class="track"><div style="--start:'+prev/steps.length+';--end:'+progress/steps.length+'"></div></div></div><h1>'+heading+'</h1><p>'+hint+'</p>'+
  '<div class="options">'+quick+rows+'</div>'+(last?notesHTML():'')+
- '<div class="row actions"><button id="back" class="link">'+(i?'上一步':'返回首页')+'</button><span id="total" aria-live="polite"></span>'+(editing&&!last&&!isZero()?'<button class="link" id="direct">直接出单</button>':'')+'<button id="next" class="primary"></button></div></div>','quiz');
+ '<div class="row actions"><button id="back" class="link">'+(i?'上一步':'返回首页')+'</button><span id="total" aria-live="polite"></span>'+(editing&&!last&&!isZero()&&choices[0].length?'<button class="link" id="direct">直接出单</button>':'')+'<button id="next" class="primary"></button></div></div>','quiz');
  const next=$('next'),buttons=[...main.querySelectorAll('.opt')],headers=[...main.querySelectorAll('.toggle')];
  headers.forEach((b,j)=>b.onclick=()=>{
   const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);$('panel'+j).inert=!open;
@@ -505,24 +644,24 @@ function quiz(i){
   });
   let qty=types.reduce((n,k)=>n+choices[k].filter(v=>v!=='any').length,0);
   if(last)qty+=tokens(avoidText).length;
-  next.disabled=i===0&&!choices[0].length;
+  next.disabled=isStrength&&!choices[0].length;
   if($('direct'))$('direct').disabled=next.disabled;
   $('total').textContent=qty?'已选 '+qty+' 项':'';
-  next.textContent=last?(zero?'生成需求卡':'生成酒单'):!qty&&i!==0&&!types.some(t=>choices[t].includes('any'))?'跳过':'下一步';
+  next.textContent=last?(zero?'生成需求卡':'生成酒单'):!qty&&!isStrength&&!types.some(t=>choices[t].includes('any'))?'跳过':'下一步';
  }
  buttons.forEach(btn=>btn.onclick=()=>{
   const {idx,v}=all[+btn.dataset.num];
-  choices[idx]=toggle(choices[idx],v);
+  choices[idx]=isAdventure?(choices[idx].includes(v)?[]:[v]):toggle(choices[idx],v);
   if(idx===7&&v==='any'){avoidText='';$('omit').value=''}
   sync()
  });
  if(last)bindNotes(sync);
- sync();$('back').onclick=()=>quiz(zero?0:i-1);
- next.onclick=()=>last?result():quiz(isZero()?5:i+1);
+ sync();$('back').onclick=()=>quiz(zero?strengthStep:i-1);
+ next.onclick=()=>last?result():quiz(isStrength&&isZero()?lastStep:i+1);
  if($('direct'))$('direct').onclick=result;
 }
 function guestNotes(){
- const names=steps[5][3].filter((g,j)=>!isZero()||j<4).flatMap(g=>g[2].filter(o=>choices[7].includes(o[0])).map(o=>o[1]));
+ const names=steps[lastStep][3].filter((g,j)=>!isZero()||j<4).flatMap(g=>g[2].filter(o=>choices[7].includes(o[0])).map(o=>o[1]));
  const omit=[...new Set([...names,...tokens(avoidText)])],lines=[];
  if(isZero())lines.push('今晚不喝酒，请准备无酒精饮品。');
  if(!isZero()&&choices[2].includes('classic'))lines.push('偏好　经典酒优先');
@@ -531,17 +670,18 @@ function guestNotes(){
  return lines
 }
 function result(){
- const previous=JSON.stringify(answers);answers=normalize(choices);answers.push(tokens(avoidText));
+ const previous=JSON.stringify(answers);answers=normalize(choices);answers[OMIT]=tokens(avoidText);
  const zero=isZero();
  if(previous!==JSON.stringify(answers)){skipped=[];setList=zero?[]:pick(answers,size)}
  editing=true;
  const notes=guestNotes();
- page('<div class="recommend"><div class="lead"><div><div class="eyebrow">'+(zero?'A Note for Born':'Your Cocktail Set')+'</div><h1>'+(zero?'今晚，无酒精':setList.length?'今晚，为你准备':'暂无合适酒款')+'</h1><p id="caption"></p></div><div id="art"></div></div>'+
+ page('<div class="recommend"><div class="unfold" aria-hidden="true"></div><div class="lead"><div><div class="eyebrow">'+(zero?'A Note for Born':'Your Cocktail Set')+'</div><h1>'+(zero?'今晚，无酒精':setList.length?'今晚，为你准备':'暂无合适酒款')+'</h1><p id="caption"></p></div><div id="art"></div></div>'+
+ '<section class="portrait"><h2>口味画像</h2><p id="portrait">'+esc(portrait(answers))+'</p></section>'+
  (notes.length?'<div class="guest">'+notes.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>':'')+
  (setList.length?'<div class="bar"><span>酒单长度</span><div id="sizes"></div></div><div id="message" role="status"></div><div id="spirits"></div>':'')+
  '<p class="fine">风味根据配料估计，酒感不代表酒精度。过敏请向调酒师确认。</p><div class="actions row"><button id="edit" class="link">修改偏好</button><button id="memo" class="link">修改留言</button><button class="primary" id="save">'+(setList.length?'生成酒单长图':'生成需求卡')+'</button></div><button id="again" class="link">重新开始</button><div id="saved"></div></div>','results');
- $('edit').onclick=()=>quiz(0);$('again').onclick=home;$('save').onclick=card;$('memo').onclick=()=>{quiz(5);$('msg').focus()};
- if(setList.length)renderSet();
+ $('edit').onclick=()=>quiz(0);$('again').onclick=home;$('save').onclick=card;$('memo').onclick=()=>{quiz(lastStep);$('msg').focus()};
+ if(setList.length)renderSet(null,true);
  else $('caption').textContent=zero?'常驻酒单均含酒精，请将这张需求卡出示给调酒师。':'已保留忌口，可调整偏好或向调酒师出示需求卡。';
 }
 function dots(d){
@@ -549,7 +689,7 @@ function dots(d){
 }
 function ingredients(d){return '<p class="ing">'+esc(d[3])+'</p>'}
 function title(d){return '<h3>'+esc(d[0])+(d[1]?' <em>'+esc(d[1])+'</em>':'')+'</h3>'}
-function renderSet(fresh=null){
+function renderSet(fresh=null,opening=false){
  const len=setList.length,stages=stageNames[len],canSwap=menu.some(d=>!setList.includes(d)&&allowed(d,answers));
  $('saved').replaceChildren();
  $('caption').textContent=len+' 款酒 · 酒感由低到高';
@@ -561,7 +701,9 @@ function renderSet(fresh=null){
   renderSet()
  });
  $('message').textContent=len<size?'按酒感与忌口筛选后只剩 '+len+' 款，已全部列出。':fresh?'已换入「'+fresh[0]+'」，并调整顺序。':'';
- $('spirits').innerHTML=setList.map((d,i)=>'<article style="--row:'+i+'" class="'+(d===fresh?'fresh':'')+'"><div class="stage"><i>'+pad(i+1)+'</i>'+stages[i]+'</div><div class="info">'+title(d)+'<p>'+labels(d,answers)+'</p><details><summary>查看原料<b></b></summary><span class="notes">'+(d[6]?'特调':'经典 & 改')+'　·　'+note(d)+'</span>'+ingredients(d)+'</details></div><div class="tools">'+dots(d)+(canSwap?'<button class="swap" aria-label="换掉'+esc(d[0])+'">换一款</button>':'')+'</div></article>').join('');
+ const reserved=forBorn(setList,answers);
+ $('spirits').classList.toggle('opening',opening);
+ $('spirits').innerHTML=setList.map((d,i)=>'<article style="--row:'+i+'" class="'+(d===fresh?'fresh':'')+'"><div class="stage"><i>'+pad(i+1)+'</i>'+stages[i]+'</div><div class="info">'+(d===reserved?'<div class="hostpick">留给调酒师自由发挥 · 备选</div>':'')+title(d)+'<p>'+labels(d,answers)+'</p><details><summary>查看原料<b></b></summary><span class="notes">'+(d[6]?'特调':'经典 & 改')+'　·　'+note(d)+'</span>'+ingredients(d)+'</details></div><div class="tools">'+dots(d)+(canSwap?'<button class="swap" aria-label="换掉'+esc(d[0])+'">换一款</button>':'')+'</div></article>').join('');
  [...$('spirits').querySelectorAll('.swap')].forEach((b,i)=>b.onclick=()=>{
   const old=setList[i],keep=setList.filter(d=>d!==old);skipped.push(old);
   let next=pick(answers,len,keep,skipped);
@@ -576,47 +718,70 @@ async function card(){
  try{await im.decode()}catch{}
  if(!$('saved')||$('art').firstChild!==im||ds.some((d,i)=>setList[i]!==d)||ds.length!==setList.length)return;
  const c=document.createElement('canvas'),g=c.getContext('2d');c.width=1200;
- const lines=[];g.font='32px sans-serif';
- for(const str of guestNotes()){
-  let chunk='';
-  for(const char of str){
-   if(char==='\n'||g.measureText(chunk+char).width>1010){
-    if(chunk.trim())lines.push(chunk);chunk='';
-    if(char==='\n')continue;
+ const serif='Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif';
+ const sans='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+ const ink='#27231f',accent='#a34218',soft='#625d55',ruleColor='#d9cfbf';
+ const profile=$('portrait').textContent, reserved=forBorn(ds,answers);
+ function wrap(text,size,width){
+  g.font=size+'px '+sans;
+  const rows=[];
+  for(const segment of text.split('\n')){
+   let line='';
+   for(const ch of segment){
+    if(g.measureText(line+ch).width>width&&!/[，。！、；？：）]/.test(ch)){
+      if(line.trim())rows.push(line);line='';
+    }
+    line+=ch;
    }
-   chunk+=char
+   if(line.trim())rows.push(line)
   }
-  if(chunk.trim())lines.push(chunk)
+  return rows
  }
- c.height=556+ds.length*221+(lines.length?76+lines.length*50:0);
+ const intro=wrap(profile,36,996),notes=guestNotes().flatMap(t=>wrap(t,32,995));
+ const top=396+intro.length*57, rowHeight=224;
+ const tail=top+rowHeight*ds.length,foot=tail+(notes.length?68+notes.length*50:0);
+ c.height=foot+200;
  g.fillStyle='#fffdf5';g.fillRect(0,0,c.width,c.height);
- const ink='#21201d',accent='#a84012',soft='#605b54';
- function line(t,x,y,size,color=ink,font='sans-serif',width=1020){
-  g.fillStyle=color;g.font=(font==='heading'?'bold ':'')+size+'px '+(font==='heading'?'Georgia, "Songti SC",serif':font);g.fillText(t,x,y,width)
+ function write(text,x,y,size,color=ink,family=sans,weight='normal',maxWidth=1040){
+  g.fillStyle=color;g.font=weight+' '+size+'px '+family;g.fillText(text,x,y,maxWidth)
  }
- function rule(y){g.fillStyle='#d6c8b5';g.fillRect(80,y,1040,2)}
- line('Born’s Home Lab',80,108,49,ink,'heading');
- line(ds.length?'Your Cocktail Set':'A Note for Born',80,191,39,accent,'Georgia,serif');
- line(ds.length?'今晚，为你准备':'给调酒师的留言',78,292,68,ink,'heading');
- if(im.naturalWidth){g.globalCompositeOperation='multiply';g.drawImage(im,726,-8,418,418);g.globalCompositeOperation='source-over'}
+ function rule(y){g.fillStyle=ruleColor;g.fillRect(80,y,1040,2)}
+ function checks(x,y,side){
+  for(let j=0;j<8;j++)for(let k=0;k<2;k++){
+   g.fillStyle=(k+j)%2?ink:'#e87532';g.fillRect(x+j*side,y+k*side,side,side)
+  }
+ }
+ write('Born’s Home Lab',80,101,53,ink,serif,'bold');
+ write(ds.length?'Your Cocktail Set':'A Note for Born',80,170,37,accent,serif,'italic');
+ write(ds.length?'今晚，为你准备':'给调酒师的留言',78,265,64,ink,serif,'bold');
+ if(im.naturalWidth){g.globalCompositeOperation='multiply';g.drawImage(im,760,-10,385,385);g.globalCompositeOperation='source-over'}
+ write('口 味 画 像',80,342,28,accent);
+ intro.forEach((t,i)=>write(t,80,402+i*57,36));
  ds.forEach((d,i)=>{
-  const y=368+i*221;rule(y);line(pad(i+1),82,y+83,48,accent,'Georgia,serif');
-  line(stageNames[ds.length][i],80,y+140,29,soft);
-  line(d[0],204,y+81,48,ink,'heading',695);
-  line(labels(d,answers),204,y+136,32,accent);
-  line(note(d),204,y+184,28,soft);
+  const y=top+i*rowHeight;
+  rule(y);
+  write(pad(i+1),80,y+80,45,accent,serif,'italic');
+  write(stageNames[ds.length][i],80,y+139,29,soft);
+  const name=(d===reserved?'备选 · ':'')+d[0];
+  g.font='bold 46px '+serif;
+  const nameWidth=Math.min(g.measureText(name).width,682);
+  write(name,202,y+81,46,ink,serif,'bold',682);
+  const englishSpace=660-nameWidth;
+  if(d[1]&&englishSpace>170)write(d[1],224+nameWidth,y+80,31,soft,serif,'italic',englishSpace);
+  write(labels(d,answers),202,y+137,32,accent,sans,'normal',884);
+  write(d===reserved?'这一款，留给调酒师自由发挥。':note(d),202,y+184,28,soft);
   for(let j=0;j<5;j++){
-   const x=928+j*44,cy=y+65;
+   const x=930+j*44,cy=y+65;
    g.beginPath();g.arc(x,cy,13,0,2*Math.PI);g.strokeStyle=accent;g.lineWidth=2.4;g.stroke();
    if(d[2]>j){g.save();g.clip();g.fillStyle=accent;g.fillRect(x-13,cy-13,Math.min(1,d[2]-j)*26,26);g.restore()}
   }
  });
- if(lines.length){
-  const y=368+ds.length*221;rule(y);lines.forEach((s,i)=>line(s,80,y+71+i*50,32,ink))
+ if(notes.length){
+  rule(tail);notes.forEach((t,i)=>write(t,80,tail+71+i*50,32))
  }
- for(let j=0;j<8;j++)for(let k=0;k<2;k++){g.fillStyle=(k+j)%2?'#22201d':'#e87532';g.fillRect(916+j*25,c.height-122+k*25,25,25)}
- rule(c.height-188);line('祝您今天开心，明天更开心！',80,c.height-108,35,ink,'heading');
- line(ds.length?'如觉还能再饮一杯，这一杯，留给下一次。':'喜欢您来。',80,c.height-51,28,soft);
+ rule(foot);checks(936,foot+66,23);
+ write('祝您今天开心，明天更开心！',80,foot+80,36,ink,serif,'bold');
+ write(ds.length?'如觉还能再饮一杯，这一杯，留给下一次。':'喜欢您来。',80,foot+141,28,soft);
  const url=c.toDataURL('image/png');
  $('saved').innerHTML='<div class="row"><span>长按图片保存，或</span><a download="Borns-Cocktail-Set.png" href="'+url+'">下载图片</a></div><img alt="完整酒单长图" src="'+url+'">';
  const image=$('saved').querySelector('img');
