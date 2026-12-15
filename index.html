@@ -6,7 +6,7 @@ button,summary,input,textarea{font:inherit;color:inherit;touch-action:manipulati
 button,summary{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:0;border:none;background:transparent;-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.45;cursor:default}button:not(:disabled):active{transform:scale(.975)}button,summary{transition:color .18s,transform .15s,background .18s,border-color .18s}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}h1:focus{outline:none}
-h1,h2,h3,p,fieldset,legend{margin:0;padding:0}h1,h2,h3{font-family:var(--serif);line-height:1.35}
+h1,h2,h3,p{margin:0;padding:0}h1,h2,h3{font-family:var(--serif);line-height:1.35}
 svg{display:block;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
 small{font-size:.875rem;color:var(--muted)}
 #app{width:min(86%,1160px);margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
@@ -51,9 +51,9 @@ body{overflow-x:hidden}main:not(.hero)~.hem{display:none}main:not(.hero)~footer{
 .chip i{display:none}.chip[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink);animation:tap .23s ease}
 .chip[aria-pressed=true] i{display:grid;background:none;width:10px;height:16px}
 .chip[aria-pressed=true] i:before{border-color:#f99656}
-.options>.chip{margin-bottom:1rem}.group{border-top:1px solid var(--rule)}.group:last-child{border-bottom:1px solid var(--rule)}
+.quick{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}.group{border-top:1px solid var(--rule)}.group:last-child{border-bottom:1px solid var(--rule)}
 .toggle{min-height:58px;width:100%;justify-content:flex-start;text-align:left;gap:1rem;scroll-margin-top:2rem}
-.toggle span,legend{font-weight:550;font-size:1.04rem}
+.toggle span{font-weight:550;font-size:1.04rem}
 .toggle small{color:var(--rust);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-left:auto;flex:1;text-align:right}
 .toggle b{display:block;width:9px;height:9px;transform:rotate(45deg) translate(-2px,-2px);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:0 6px;transition:transform .24s}
 .toggle[aria-expanded=true] b{transform:rotate(225deg) translate(-1px,-1px)}
@@ -61,7 +61,6 @@ body{overflow-x:hidden}main:not(.hero)~.hem{display:none}main:not(.hero)~footer{
 .panel>div{min-height:0;overflow:hidden}
 .panel .chips{padding:4px 4px 1.35rem}
 .toggle[aria-expanded=true]+.panel{grid-template-rows:1fr;opacity:1}
-fieldset{border:none;margin-bottom:1.45rem}legend{margin-bottom:.66rem}
 .write{margin:1.5rem 0 .35rem}.write label{display:block;margin-top:1.25rem;font-weight:500}.write label small{margin-left:.4rem;font-weight:400}.write .row{align-items:start;gap:1.2rem}.write small{font-size:.85rem}.write input,.write textarea,input[type=search]{font-size:1rem;line-height:1.6;display:block;width:100%;padding:.7rem .92rem;margin:.54rem 0 .32rem;border:1px solid #d3cbbb;border-radius:.48rem;background:transparent;resize:vertical;scroll-margin:6rem}
 input::placeholder,textarea::placeholder{color:#867f75}
 .link{min-height:44px}.actions{gap:1rem;margin-top:1.4rem}.qwrap .actions{position:sticky;bottom:0;background:var(--ivory);box-shadow:0 -12px 12px var(--ivory);padding:.85rem 0 calc(.85rem + env(safe-area-inset-bottom));z-index:1}
@@ -101,34 +100,121 @@ nav{display:flex;align-items:center;border-bottom:1px solid var(--rule);gap:1.2r
 @media(hover:hover){.primary:not(:disabled):hover{background:#a44012}.opt[aria-pressed=false]:hover{background:#f8f1e4;border-color:#ae916e}.link:hover,.book:hover,summary:hover,.toggle:hover,.swap:hover{color:var(--rust)}}
 @media(max-width:840px){#app{width:90%}}
 @media(max-width:700px){
- header{padding:.76rem 0}#brand{font-size:1.29rem}.book{font-size:.89rem;gap:6px}.book svg{width:1.08rem}
- .intro{padding:2.6rem 0 3.6rem}.intro br{display:block}.intro .eyebrow{font-size:1.4rem}.intro h1{font-size:clamp(2.7rem,12vw,4rem);margin:.4em 0 .53em;line-height:1.34;padding-left:0}
- .intro p{max-width:15em;margin:auto;line-height:1.85;letter-spacing:.03em;text-wrap:balance}#go{margin:2.25rem 0 .82rem;padding:.92rem 3.2rem}
- footer{font-size:.79rem;padding:1rem 0}footer span{font-size:.9rem}.hem{--side:18px;height:18px}
- .qwrap,.recommend{padding:1.55rem 0 .6rem}.track{margin:.58rem 0 1.4rem}.eyebrow{font-size:1.2rem}
- .qwrap h1{font-size:1.68rem}.qwrap p{font-size:.97rem}.options{margin-top:1rem}.tiles{grid-template-columns:1fr;gap:.56rem}
- .tiles .opt{min-height:3.6rem;padding:.8rem .95rem;font-size:1rem}.tiles .opt span{display:flex;align-items:center;gap:.88rem}.tiles .opt small{margin:0}
- .toggle{min-height:54px;gap:.75rem}.toggle span{font-size:1rem}.toggle small{font-size:.85rem}.chips{gap:.48rem}.chip{padding:.48rem .85rem;font-size:.94rem}
- .qwrap .actions,.actions{gap:.65rem;font-size:.94rem;margin-top:.95rem}
- .actions .primary{padding:.68rem 1.16rem;min-height:46px;letter-spacing:.02em}
- .lead #art{width:26%}.lead h1{font-size:clamp(1.5rem,6.6vw,2.05rem)}.lead p{font-size:.875rem}
- .lead .eyebrow{font-size:1.12rem}.bar{margin-top:.6rem}#sizes button{min-width:3.7rem;padding:.35rem .6rem;min-height:40px}
- .recommend .actions{gap:.7rem;flex-wrap:wrap}.recommend .actions button{font-size:.92rem}
- article{grid-template-columns:1fr auto;gap:.25rem .5rem;padding:.9rem 0}.stage{grid-area:1/1;font-size:.86rem;gap:.5rem}.stage i{font-size:1.25rem}.info{grid-area:2/1/3/3}
- .tools{grid-area:1/2;flex-direction:row;align-items:center;padding:0;gap:1rem}
- .info h3{font-size:1.25rem}.info p{font-size:.96rem}.info h3 em{display:inline-block;margin-left:.27rem;font-size:.98rem}.swap{min-height:42px}
- summary{gap:.65rem}summary h3{font-size:1.1rem}h3 em{display:block;margin:0}.dots i{width:.57rem;height:.57rem}.dots{gap:3px}dialog{padding:0 5% 1.75rem}.sheetTop{padding-top:1rem}nav{gap:.9rem}
+ :root{--ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--rule:#e4dfd3}
+ body{font:1rem/1.6 var(--ui);-webkit-text-size-adjust:100%}
+ #app{width:100%;padding-inline:clamp(1.2rem,6vw,2.75rem)}
+ header{padding:.62rem 0;border:0}
+ #brand{font-size:1.25rem;letter-spacing:-.035em;min-height:44px}
+ .tile{width:.77em;height:.77em;margin-right:.34em}
+ .book{font-size:.875rem;gap:.4rem;letter-spacing:0}
+ .book svg{width:1.1rem;height:1.1rem;stroke-width:1.65}
+ h1,h2,h3,.sheetTop h2,.count,.eyebrow,.stage i,h3 em{font-family:var(--ui);font-style:normal;font-weight:500;letter-spacing:0}
+ main{align-items:flex-start;justify-content:flex-start}
+ main.hero{align-items:center}
+ .intro{padding:2.5rem 0 5rem;text-align:left;max-width:100%;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center}
+ .intro .eyebrow,.qwrap .eyebrow,.lead .eyebrow,footer span{display:none}
+ .intro br{display:block}
+ .intro h1{font-size:clamp(2.22rem,10.3vw,3.25rem);font-weight:500;line-height:1.36;letter-spacing:.015em;margin:0 0 .95rem;padding:0}
+ .intro p{font-size:1rem;line-height:1.7;letter-spacing:0;text-wrap:pretty}
+ #go{font-size:1rem;margin:2.4rem 1rem 0 0;padding:.8rem 1.95rem;letter-spacing:.045em;min-height:48px}
+ .intro h1,.intro p{grid-column:1/-1}
+ .intro small{margin-top:2.4rem;white-space:nowrap;font-size:.875rem;letter-spacing:0}
+ footer{justify-content:center;font-size:.8125rem;letter-spacing:.015em;padding:1.1rem 0}
+ main:not(.hero)~footer{border:0;padding:.2rem 0 calc(1rem + env(safe-area-inset-bottom))}
+ .hem{--side:16px;height:8px;width:100vw;margin-inline:calc((100% - 100vw) / 2);flex-shrink:0}
+ .qwrap,.recommend{padding:1.1rem 0 .45rem}
+ .progress{display:flex;align-items:center;gap:.9rem;margin-bottom:1.65rem}
+ .progress .track{order:-1;flex:1;height:2px;margin:0}
+ .count{font-size:.8125rem;color:var(--muted);font-weight:400;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+ .qwrap h1,.lead h1{font-size:clamp(1.42rem,6.2vw,1.75rem);font-weight:550;line-height:1.45;margin:0 0 .35rem}
+ .qwrap p,.lead p{font-size:.92rem;line-height:1.6}
+ .options{margin-top:1.38rem}
+ .tiles{display:block;border-top:1px solid var(--rule)}
+ .tiles .opt{width:100%;border:none;border-bottom:1px solid var(--rule);border-radius:0;min-height:3.86rem;padding:.68rem .12rem .68rem 0;font-size:1rem}
+ .tiles .opt span{display:flex;align-items:baseline;gap:.84rem}
+ .tiles .opt small{margin:0;font-size:.875rem}
+ .tiles .opt i{border-radius:50%;width:19px;height:19px}
+ .tiles .opt[aria-pressed=true]{background:none;color:var(--rust);font-weight:500}
+ .tiles .opt[aria-pressed=true] small{font-weight:400;color:var(--rust)}
+ .toggle{min-height:3.5rem;gap:.65rem}
+ .toggle span,.write label{font-size:1rem;font-weight:450}
+ .toggle small{font-size:.875rem;font-weight:400}
+ .toggle b{width:8px;height:8px;color:var(--muted);margin:0 5px}
+ .panel .chips{padding:.05rem 0 1.1rem}
+ .chips,.quick{gap:.5rem}
+ .chip{padding:.52rem .95rem;line-height:1.4;border-radius:2rem;font-size:.9375rem;border-color:var(--rule)}
+ .chip[aria-pressed=true] i{display:none}
+ .chip[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+ .quick{margin-bottom:1.15rem}
+ .write{margin-top:1.5rem}
+ .write+.actions{position:static;box-shadow:none;padding-top:0}
+ .write small{font-size:.8125rem}
+ .write label small{font-weight:400}
+ .write .row{gap:.6rem}
+ #length{white-space:nowrap}
+ input::placeholder,textarea::placeholder{font-size:.9375rem}
+ .write input,.write textarea,input[type=search]{border-color:#dad3c5;border-radius:.56rem;padding:.65rem .8rem;font-size:1rem}
+ .actions,.qwrap .actions{gap:.82rem;font-size:.9375rem;margin-top:1.05rem}
+ .qwrap .actions{padding:.85rem 0 calc(.85rem + env(safe-area-inset-bottom));box-shadow:0 -8px 10px var(--ivory)}
+ .actions button{white-space:nowrap}
+ .actions .primary{padding:.7rem 1.35rem;min-height:46px;letter-spacing:.015em}
+ #total{font-size:.8125rem}
+ .lead #art{width:26%;max-width:110px}
+ .guest{font-size:.94rem;line-height:1.68;border-left-width:2px;padding-left:.8rem}
+ .bar{font-size:.89rem}
+ #sizes button{min-width:3.6rem;padding:.35rem .58rem;min-height:40px}
+ .recommend .actions{flex-wrap:wrap;gap:.75rem}
+ .recommend .actions button{font-size:.91rem}
+ article{grid-template-columns:minmax(0,1fr) auto;gap:.08rem .5rem;padding:.72rem 0 .82rem}
+ .stage{grid-area:1/1;font-size:.875rem;gap:.5rem}
+ .stage i{font-size:.875rem;font-variant-numeric:tabular-nums}
+ .tools{grid-area:1/2;flex-direction:row;align-items:center;padding:0;gap:.82rem}
+ .info{grid-area:2/1/3/3}
+ .info h3{font-size:1.14rem;font-weight:550}
+ .info p{font-size:.9375rem;margin-top:.25rem}
+ .info h3 em{display:inline-block;margin-left:.3rem;font-size:.92rem;font-weight:400}
+ .swap,.info summary{min-height:42px;font-size:.875rem}
+ summary{gap:.65rem}
+ summary h3{font-size:1rem;overflow-wrap:anywhere}
+ h3 em{display:block;margin:0;font-weight:400;font-size:.875rem}
+ .dots i{width:.57rem;height:.57rem}
+ .dots{gap:3px}
+ dialog{padding:0 6% calc(1.75rem + env(safe-area-inset-bottom))}
+ .sheetTop{padding-top:1rem}
+ .sheetTop h2{font-size:1.38rem}
+ #close{font-size:1.65rem;justify-content:flex-end}
+ nav{gap:1rem;font-size:.92rem}
+ #list details{padding:.98rem 0}
+ #list .ing{font-size:.94rem}
 }
-@media(max-width:390px){.qwrap .actions:has(#direct) #total{display:none}#total{font-size:.78rem}.actions button{font-size:.89rem}.actions .primary{padding:.68rem .96rem}#brand{font-size:1.16rem}}
-@media(max-width:355px){.recommend .primary{width:100%}.intro h1{font-size:2.48rem}}
+@media(max-width:390px){
+ .qwrap .actions:has(#direct) #total{display:none}
+ .qwrap .actions:has(#direct){justify-content:space-between}
+ .actions .primary{padding-inline:1.05rem}
+ .recommend .actions{gap:.58rem}
+ #brand{font-size:1.15rem}
+}
+@media(max-width:355px){
+ .qwrap{padding-top:.65rem}
+ .progress{margin-bottom:1.05rem}
+ .options{margin-top:1rem}
+ .toggle,.tiles .opt{min-height:3.3rem}
+ .quick{margin-bottom:.85rem}
+ .recommend .primary{width:100%}
+ .tiles .opt span{gap:.55rem}
+ .quick .chip{padding-inline:.7rem}
+ .actions,.qwrap .actions{gap:.52rem}
+ #go{padding-inline:1.5rem;margin-right:.8rem}
+ nav{gap:.68rem}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-.phrase{white-space:nowrap}.toggle span{flex:none}.toggle small{min-width:0}
+.toggle span{flex:none}.toggle small{min-width:0}
 </style></head>
 <body>
 <div id="app">
 <header><button id="brand" aria-label="回到首页"><span class="tile"></span>Born’s <i>Home Lab</i></button>
-<button class="book" id="open"><svg viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>常驻酒单</button></header>
+<button class="book" id="open" aria-haspopup="dialog" aria-controls="sheet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5.5h13M8 12h13M8 18.5h9"/><path stroke-width="2.7" d="M3 5.5h.1M3 12h.1M3 18.5h.1"/></svg>常驻酒单</button></header>
 <main id="main"></main>
 <footer><span>Born’s Home Lab</span><div>答案仅用于本次推荐</div></footer>
 <div class="hem" aria-hidden="true"></div>
@@ -218,13 +304,13 @@ const menu=[
 ["特立尼达酸", "Trinidad Sour", 4.0, "安高天娜苦精、黑麦威士忌、杏仁糖浆、黄柠汁", "4343", "WH", 0],
 ["曼哈顿", "Manhattan", 3.5, "黑麦威士忌、红味美思、安高天娜苦精、糖渍樱桃", "1223", "WB", 0]
 ];
-const aromas={C:'柑橘',F:'花香',B:'浆果',A:'果园鲜果',T:'热带水果',G:'青蔬',H:'草本',E:'茶香',W:'木香与香料'};
+const aromas={C:'柑橘',F:'花香',B:'浆果',A:'鲜果',T:'鲜果',G:'青蔬',H:'草本',E:'茶香',W:'木香与香料'};
 const avoids={
  egg:['蛋类',/蛋/],milk:['乳制品',/奶洗|奶油|冰淇淋|可尔必思|牛奶|酸奶|乳清/],nuts:['坚果、杏仁',/杏仁|开心果|法勒纳姆|榛子|核桃|坚果/],honey:['蜂蜜',/蜜/],
  coconut:['椰子',/椰/],tomato:['番茄',/番茄/],cucumber:['黄瓜',/黄瓜|青瓜/],ginger:['生姜',/姜/],coffee:['咖啡',/咖啡/],smoke:['烟熏、泥煤',/拉弗格|梅斯卡尔|泰斯卡|尊尼获加黑牌/],tonic:['汤力水',/汤力水/],tea:['茶',/茶/]
 };
 const extra={
- Y:['日式柚子',/柚子/],P:['桃与荔枝',/桃子|荔枝/],N:['椰香',/椰/],R:['烘焙坚果',/杏仁|坚果|咖啡|玄米茶|巧克力/],S:['烟熏泥煤',/拉弗格|泰斯卡|梅斯卡尔|尊尼获加黑牌/],L:['咸鲜',/盐|梅子粉|番茄/]
+ Y:['日式柚子',/柚子/],N:['椰香',/椰/],R:['烘焙坚果',/杏仁|坚果|咖啡|玄米茶|巧克力/],S:['烟熏泥煤',/拉弗格|泰斯卡|梅斯卡尔|尊尼获加黑牌/],L:['咸鲜',/盐|梅子粉|番茄/]
 };
 const spirits={
  gin:['金酒',/金酒|六金|干金|添加利/],rum:['朗姆',/朗姆/],whiskey:['威士忌',/威士忌|波本|黑麦|拉弗格|尊尼获加/],agave:['龙舌兰、梅斯卡尔',/龙舌兰|梅斯卡尔/],
@@ -233,14 +319,14 @@ const spirits={
 Object.assign(avoids,{spice:['肉桂、豆蔻',/肉桂|豆蔻/],mint:['薄荷',/薄荷/],grape:['西柚',/西柚|葡萄柚/],berry:['莓果',/莓|黑加仑|桑葚|香博/],pine:['菠萝',/菠萝/],peach:['桃子',/桃子|Scarlet Peach/],lychee:['荔枝',/荔枝/],bubbles:['气泡',/汤力水|苏打水|汽水|可乐|雪碧|姜汁啤酒/],citrus:['柑橘原料',/柠|橙|柚|柑|君度|库拉索|柑橘|Orange/],herb:['查特酒',/查特/],...spirits});
 Object.assign(extra,{
  lime:['青柠',/青柠|青\/黄柠/],lemon:['黄柠檬',/黄柠|柠檬/],orange:['甜橙',/橙汁|橙皮|新奇士|橙子|Orange/],grape:['西柚',/西柚/],
- apple:['苹果与梨',/苹果|梨/],peach:['桃子',/桃子|Scarlet Peach/],lychee:['荔枝',/荔枝/],wineberry:['葡萄',/巨峰|阳光玫瑰/],
+ apple:['苹果',/苹果/],pear:['梨',/(?:^|[^凤])梨/],peach:['桃子',/桃子|Scarlet Peach/],lychee:['荔枝',/荔枝/],wineberry:['葡萄',/巨峰|阳光玫瑰/],
  cherry:['樱桃',/樱桃/],cran:['蔓越莓',/蔓越莓/],black:['黑加仑与黑莓',/黑加仑|黑莓/],pine:['菠萝',/菠萝/],guava:['芭乐',/芭乐/],melon:['蜜瓜',/玫珑瓜/],
  jasmine:['茉莉',/茉莉/],elder:['接骨木花',/接骨木/],osmanthus:['桂花',/桂花/],violet:['紫罗兰',/紫罗兰/],
  riceTea:['玄米茶',/玄米茶/],redTea:['红茶',/红茶/],greenTea:['绿茶',/绿茶/],
  basil:['罗勒与薄荷',/罗勒|薄荷/],cucumber:['黄瓜',/黄瓜/],tomato:['番茄',/番茄/],root:['龙胆',/龙胆|苏兹/],
  ginger:['生姜',/姜/],spice:['肉桂与豆蔻',/肉桂|豆蔻/],coffee:['咖啡',/咖啡/],honey:['蜂蜜',/蜂蜜|百花蜜|龙眼蜜/]
 });
-delete extra.P;
+
 Object.assign(spirits,{
  bourbon:['波本',/波本/],rye:['黑麦',/黑麦/],scotch:['苏格兰威士忌',/苏格兰威士忌|泰斯卡|拉弗格|尊尼获加/],
  tequila:['龙舌兰',/龙舌兰/],mezcal:['梅斯卡尔',/梅斯卡尔/],cognac:['白兰地',/VSOP|苹果白兰地|干邑/],pisco:['皮斯科',/皮斯可|皮斯克|皮斯科/],
@@ -248,23 +334,23 @@ Object.assign(spirits,{
 });
 spirits.orient[0]='亚洲酒款';spirits.wine[0]='葡萄酒及加强酒';
 Object.assign(avoids,{bourbon:spirits.bourbon,rye:spirits.rye,scotch:spirits.scotch,tequila:spirits.tequila,mezcal:spirits.mezcal,
- honey:['蜂蜜',/蜂蜜|百花蜜|龙眼蜜/],elder:extra.elder,apple:extra.apple,guava:extra.guava});
+ honey:['蜂蜜',/蜂蜜|百花蜜|龙眼蜜/],elder:extra.elder,apple:extra.apple,pear:extra.pear,guava:extra.guava});
 
 const aromaList={...aromas,...Object.fromEntries(Object.entries(extra).map(([k,v])=>[k,v[0]]))};
 const pairs=(data,keys)=>keys.split(' ').map(k=>[k,typeof data[k]==='string'?data[k]:data[k][0]]);
 const A=keys=>pairs(aromaList,keys),B=keys=>pairs(spirits,keys),X=keys=>pairs(avoids,keys);
+const fruits=A('apple pear peach wineberry lychee guava pine melon N cherry B cran black');
 const steps=[
- ['Strength','你喜欢多重的酒感？','可多选。格数沿用常驻酒单，表示酒感强弱。',[
+ ['Strength','你喜欢多重的酒感？','可多选，格数越多，酒感越强。',[
  [0,'', [['low','轻一点','0.5 – 2 格'],['mid','适中','2.5 – 3 格'],['high','酒感明显','3.5 – 4 格'],['any','都可以','不限酒感'],['none','今晚不喝酒','只看无酒精']]]]],
- ['Flavour','你喜欢哪些香气？','展开分类，可以跨组选。选大类或挑具体的味道都可以。',[
+ ['Flavour','你喜欢哪些香气？','点开分类，可跨组多选。',[
  [1,'柑橘调',A('C Y lime lemon orange grape')],
- [1,'鲜果与浆果',A('A apple peach wineberry B black cran cherry')],
- [1,'热带果香',A('T lychee guava pine N melon')],
- [1,'花香与茶感',A('F jasmine elder osmanthus violet E riceTea redTea greenTea')],
+ [1,'鲜果',fruits],
+ [1,'花香与茶感',A('jasmine elder osmanthus violet greenTea redTea riceTea')],
  [1,'草本与青蔬',A('H basil root G cucumber tomato L')],
  [1,'木香、香料与烘焙',A('W S ginger spice R coffee honey')]
  ],'没有偏好'],
- ['Spirits','想试试哪些酒？','优先搭配选中的酒种。完全不接受的酒种可以在最后一步排除。',[
+ ['Spirits','想试试哪些酒？','可多选，经典酒包含改编款。',[
  [2,'金酒、朗姆与伏特加',B('gin rum vodka')],
  [2,'威士忌',B('whiskey bourbon rye scotch')],
  [2,'龙舌兰与梅斯卡尔',B('agave tequila mezcal')],
@@ -272,16 +358,16 @@ const steps=[
  [2,'亚洲酒款',B('orient rice shochu baijiu')],
  [2,'草本与苦味酒',B('aperitif chartreuse')]
  ],'交给调酒师'],
- ['Balance','酸、甜、苦，怎么搭？','每组可选多个程度。没有偏好的组可以留空。',[
+ ['Balance','酸、甜、苦，怎么搭？','点开酸、甜、苦，分别选择喜欢的程度。',[
  [3,'酸度',[[0,'几乎不酸'],[1,'一丝果酸'],[2,'微酸'],[3,'适中'],[4,'酸得爽快']]],
  [4,'甜度',[[1,'偏干'],[2,'微甜'],[3,'适中'],[4,'甜感饱满']]],
  [5,'苦度',[[0,'尽量少苦'],[1,'一丝苦味'],[2,'微苦'],[3,'明显回甘'],[4,'浓郁苦韵'],[5,'强烈苦味']]]
  ]],
- ['Texture','喜欢哪种口感？','可以同时选几种，让每一款都有变化。',[
+ ['Texture','喜欢哪种口感？','可以选一种，也可以多选。',[
  [6,'',[[0,'轻盈清透','干净、利落'],[1,'气泡充盈','细密、爽脆'],[2,'绵密柔滑','泡沫或奶感'],[3,'醇厚饱满','浓郁、余味长'],['any','都可以']]]]],
- ['Ingredients','有什么想避开的？','按酒单配料排除，优先于前面的偏好。若有过敏，请与调酒师确认。',[
+ ['Ingredients','有什么想避开的？','忌口优先，过敏请向调酒师确认。',[
  [7,'蛋奶、坚果与蜂蜜',X('egg milk nuts honey')],
- [7,'水果与蔬菜',X('citrus grape berry peach lychee apple pine guava tomato cucumber coconut')],
+ [7,'水果与蔬菜',X('citrus grape berry peach lychee apple pear pine guava tomato cucumber coconut')],
  [7,'香料与特殊风味',X('ginger spice mint elder smoke')],
  [7,'茶、咖啡与气泡',X('tea coffee bubbles tonic')],
  [7,'基酒',X('gin rum vodka whiskey bourbon rye scotch agave tequila mezcal brandy orient')],
@@ -314,6 +400,7 @@ function rank(d,a){
  if(matches.length)score+=(matches.some(k=>k in extra)?35:26)+(matches.includes(d[5][0])?6:0)+Math.min(10,(matches.length-1)*6);
  }
  if(f[2].some(k=>a[2].includes(k)))score+=24;
+ if(a[2].includes('classic')&&d[6]===0)score+=36;
  for(let i=3;i<=5;i++)if(!a[i].includes('any')){
  const delta=Math.min(...a[i].map(x=>Math.abs(x-f[i][0])));
  score-=delta*(i===5?8:6);
@@ -337,10 +424,6 @@ function adjust(d,a,picks){
  }
  return score;
 }
-function sequence(d){
- const [sour,sweet,bitter,body]=[...d[4]].map(Number);
- return d[2]*3.5+[0,-2.4,1.4,3][body]+bitter*.8+sweet*.35-sour*.15;
-}
 function pick(a,count,picks=[],skip=[]){
  const result=picks.slice(),pool=menu.filter(d=>allowed(d,a)&&!picks.includes(d)&&!skip.includes(d));
  while(result.length<count&&pool.length){
@@ -348,13 +431,17 @@ function pick(a,count,picks=[],skip=[]){
   const d=ranked[0].d;
   result.push(d);pool.splice(pool.indexOf(d),1);
  }
- return result.sort((x,y)=>sequence(x)-sequence(y));
+ return result.sort((x,y)=>x[2]-y[2]);
 }
 const stageNames={1:['精选'],2:['开场','收尾'],3:['开场','主调','收尾'],4:['开场','展开','主调','收尾'],5:['开场','渐入','主调','转调','收尾'],6:['开场','渐入','展开','主调','转调','收尾'],7:['开场','渐入','展开','主调','转调','余韵','收尾']};
+function flavourNames(d,likes=[]){
+ const matched=features.get(d)[1].filter(k=>likes.includes(k));
+ const fruit=fruits.map(opt=>opt[0]).filter(k=>k in extra&&features.get(d)[1].includes(k));
+ const names=[...matched,...[...d[5]].flatMap(k=>(k==='A'||k==='T')&&fruit.length?fruit:[k])];
+ return [...new Set(names.map(k=>aromaList[k]))];
+}
 function labels(d,a){
- const f=features.get(d);
- const liked=f[1].filter(k=>a[1].includes(k)),list=[...new Set([...liked,...d[5]])];
- return [...list.slice(0,2).map(k=>aromaList[k]),texture[d[4][3]]].join(' · ');
+ return [...flavourNames(d,a[1]).slice(0,2),texture[d[4][3]]].join(' · ');
 }
 function note(d){
  const v=d[4];
@@ -372,12 +459,12 @@ function page(content,cls){
 }
 function home(){
  choices=Array.from({length:8},()=>[]);answers=[];setList=[];size=5;skipped=[];editing=false;requestText='';avoidText='';progress=0;
- page('<div class="intro"><div class="eyebrow">Find Your Taste</div><h1>今晚，<br>想喝点什么<span>？</span></h1><p>从 79 款鸡尾酒中，<wbr><span class="phrase">为你搭配一份专属酒单。</span></p><button class="primary" id="go">开始选酒</button><small>6 步 · 约 2 分钟</small></div>','hero');
+ page('<div class="intro"><div class="eyebrow">Find Your Taste</div><h1>今晚，<br>想喝点什么<span>？</span></h1><p>从 79 款鸡尾酒里，搭配你的专属酒单。</p><button class="primary" id="go">开始选酒</button><small>6 步 · 约 2 分钟</small></div>','hero');
  $('go').onclick=()=>quiz(0)
 }
 function isZero(){return choices[0].includes('none')}
 function notesHTML(){
- return '<section class="write"><label for="omit">补充避开的原料 <small>选填</small></label><input autocomplete="off" id="omit" maxlength="70" placeholder="例如 香菜、迷迭香、黑莓"><small>用逗号分隔，按酒名和配料原文筛选。</small><label for="msg">给调酒师留言 <small>选填</small></label><textarea id="msg" autocomplete="off" maxlength="140" rows="3" placeholder="例如 特调想要小杯，少冰，装饰可以省掉。"></textarea><div class="row"><small>留言会印在酒单上，需当面出示或自行转发。</small><small id="length"></small></div></section>'
+ return '<section class="write"><label for="omit">补充避开的原料 <small>选填</small></label><input autocomplete="off" id="omit" maxlength="70" placeholder="例如 香菜、迷迭香、黑莓"><small>用逗号分隔，按酒名和配料匹配。</small><label for="msg">给调酒师留言 <small>选填</small></label><textarea id="msg" autocomplete="off" maxlength="140" rows="2" placeholder="还喜欢什么风味或水果？比如白桃、百香果，或淡淡的桂花香。"></textarea><div class="row"><small>留言会印在酒单上，请出示给调酒师。</small><small id="length"></small></div></section>'
 }
 function bindNotes(sync){
  $('omit').value=avoidText;$('msg').value=requestText;
@@ -388,7 +475,7 @@ function bindNotes(sync){
 function quiz(i){
  if(i<0)return home();
  const [part,heading,hint,sections,neutral]=steps[i],last=i===steps.length-1,zero=isZero()&&last;
- const groups=zero?sections.slice(0,4):sections,types=[...new Set(groups.map(s=>s[0]))],fold=!!neutral;
+ const groups=zero?sections.slice(0,4):sections,types=[...new Set(groups.map(s=>s[0]))];
  const all=[];
  function option(idx,[v,name,caption],chip=false){
   const key=all.push({idx,v,name})-1;
@@ -396,13 +483,13 @@ function quiz(i){
  }
  const rows=groups.map(([idx,name,opts],j)=>{
   const content=opts.map(o=>option(idx,o,!!name)).join('');
-  if(!fold)return name?'<fieldset><legend>'+name+'</legend><div class="chips">'+content+'</div></fieldset>':'<div class="tiles">'+content+'</div>';
-  const expanded=opts.some(([k])=>choices[idx].includes(k))||(!choices[idx].length&&!j);
-  return '<section class="group"><button class="toggle" aria-expanded="'+expanded+'" aria-controls="panel'+j+'"><span>'+name+'</span><small></small><b></b></button><div class="panel" id="panel'+j+'" '+(expanded?'':'inert')+'><div><div class="chips">'+content+'</div></div></div></section>'
+  if(!name)return '<div class="tiles">'+content+'</div>';
+  return '<section class="group"><button class="toggle" aria-expanded="false" aria-controls="panel'+j+'"><span>'+name+'</span><small></small><b></b></button><div class="panel" id="panel'+j+'" inert><div><div class="chips">'+content+'</div></div></div></section>'
  }).join('');
+ const quick=neutral?'<div class="quick">'+(i===2?option(2,['classic','我喜欢喝经典酒'],true):'')+option(types[0],['any',neutral],true)+'</div>':'';
  const prev=progress;progress=zero?6:i+1;
- page('<div class="qwrap"><div class="row"><span class="eyebrow">'+part+'</span><span class="count">'+(zero?'无酒精':pad(i+1)+' / 06')+'</span></div><div class="track"><div style="--start:'+prev/6+';--end:'+progress/6+'"></div></div><h1>'+heading+'</h1><p>'+hint+'</p>'+
- '<div class="options">'+(neutral?option(types[0],['any',neutral],true):'')+rows+'</div>'+(last?notesHTML():'')+
+ page('<div class="qwrap"><div class="progress"><div class="row"><span class="eyebrow">'+part+'</span><span class="count">'+(zero?'无酒精':pad(i+1)+' / 06')+'</span></div><div class="track"><div style="--start:'+prev/6+';--end:'+progress/6+'"></div></div></div><h1>'+heading+'</h1><p>'+hint+'</p>'+
+ '<div class="options">'+quick+rows+'</div>'+(last?notesHTML():'')+
  '<div class="row actions"><button id="back" class="link">'+(i?'上一步':'返回首页')+'</button><span id="total" aria-live="polite"></span>'+(editing&&!last&&!isZero()?'<button class="link" id="direct">直接出单</button>':'')+'<button id="next" class="primary"></button></div></div>','quiz');
  const next=$('next'),buttons=[...main.querySelectorAll('.opt')],headers=[...main.querySelectorAll('.toggle')];
  headers.forEach((b,j)=>b.onclick=()=>{
@@ -438,6 +525,7 @@ function guestNotes(){
  const names=steps[5][3].filter((g,j)=>!isZero()||j<4).flatMap(g=>g[2].filter(o=>choices[7].includes(o[0])).map(o=>o[1]));
  const omit=[...new Set([...names,...tokens(avoidText)])],lines=[];
  if(isZero())lines.push('今晚不喝酒，请准备无酒精饮品。');
+ if(!isZero()&&choices[2].includes('classic'))lines.push('偏好　经典酒优先');
  if(omit.length)lines.push('请避开　'+omit.join('、'));
  if(requestText.trim())lines.push('留言　'+requestText.trim());
  return lines
@@ -464,7 +552,7 @@ function title(d){return '<h3>'+esc(d[0])+(d[1]?' <em>'+esc(d[1])+'</em>':'')+'<
 function renderSet(fresh=null){
  const len=setList.length,stages=stageNames[len],canSwap=menu.some(d=>!setList.includes(d)&&allowed(d,answers));
  $('saved').replaceChildren();
- $('caption').textContent=len+' 款酒，按风味由轻到浓排列。';
+ $('caption').textContent=len+' 款酒 · 酒感由低到高';
  $('sizes').innerHTML=[3,5,7].map(n=>'<button aria-pressed="'+(n===size)+'">'+n+' 款</button>').join('');
  [...$('sizes').children].forEach((el,i)=>el.onclick=()=>{
   const n=[3,5,7][i];if(size===n)return;
@@ -541,7 +629,7 @@ function showMenu(){
  const items=menu.filter(d=>(tab===0||d[6]===2-tab)&&(d[0]+d[1]+d[3]).toLowerCase().includes(term));
  $('tabs').innerHTML=['全部','特调','经典 & 改'].map((t,i)=>'<button aria-pressed="'+(i===tab)+'">'+t+'</button>').join('')+'<small>'+items.length+' 款</small>';
  [...$('tabs').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{tab=i;showMenu();$('tabs').children[i].focus()});
- $('list').innerHTML=items.map(d=>'<details><summary>'+title(d)+dots(d)+'<b></b></summary><div class="meta">酒感 '+d[2]+' 格　·　'+[...d[5]].map(k=>aromas[k]).join(' / ')+'</div>'+ingredients(d)+'</details>').join('')||'<p>没有找到这款酒或原料。</p>';
+ $('list').innerHTML=items.map(d=>'<details><summary>'+title(d)+dots(d)+'<b></b></summary><div class="meta">酒感 '+d[2]+' 格　·　'+flavourNames(d).join(' / ')+'</div>'+ingredients(d)+'</details>').join('')||'<p>没有找到这款酒或原料。</p>';
  $('sheet').scrollTop=0
 }
 $('open').onclick=()=>{tab=0;$('search').value='';showMenu();$('sheet').showModal()};
